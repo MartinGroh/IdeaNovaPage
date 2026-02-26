@@ -59,7 +59,6 @@
             opacity: 0; /* Initially hidden */
             animation: fadeIn 2s ease-in-out forwards; /* Fade-in animation */
             animation-delay: 2s; /* Delay to synchronize with image */
-            position: relative;
             z-index: 1;
         }
         @keyframes fadeIn {
@@ -88,6 +87,7 @@
             setTimeout(() => {
                 image.style.animation = 'idleAnimation 20s linear';
                 setTimeout(() => {
+                    image.style.opacity = '1'; // Ensure opacity stays at 1 before removing animation
                     image.style.animation = 'none'; // Reset the animation
                     setIdleAnimation(); // Set the next idle animation after the current one completes
                 }, 20000); // Duration of the idle animation
