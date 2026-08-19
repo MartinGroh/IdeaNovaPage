@@ -5,26 +5,43 @@
     <meta charset="UTF-8">
     <title>Idea Nova Data</title>
     <meta name="description" content="Idea Nova Data builds focused software, visualization tools, and games.">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --background: #0d0e10;
+            --surface: rgba(28, 29, 32, 0.74);
+            --surface-hover: rgba(35, 36, 39, 0.88);
+            --border: rgba(255, 255, 255, 0.1);
+            --border-strong: rgba(232, 202, 88, 0.42);
+            --text: #f7f6f2;
+            --muted: rgba(247, 246, 242, 0.68);
+            --accent: #e8ca58;
+        }
+
         * {
             box-sizing: border-box;
         }
 
         html {
             color-scheme: dark;
+            background: var(--background);
         }
 
         body {
             text-align: center;
-            font-family: 'Poppins', sans-serif;
-            background: linear-gradient(135deg, #2d2d2d, #1a1a1a);
-            color: white;
+            font-family: 'Manrope', sans-serif;
+            background:
+                radial-gradient(circle at 50% 15%, rgba(232, 202, 88, 0.09), transparent 34rem),
+                radial-gradient(circle at 8% 88%, rgba(94, 137, 160, 0.08), transparent 30rem),
+                var(--background);
+            color: var(--text);
             min-height: 100vh;
             min-height: 100svh;
             margin: 0;
             position: relative;
             overflow-x: hidden;
+            font-synthesis: none;
+            -webkit-font-smoothing: antialiased;
         }
 
         #mesh-container {
@@ -33,7 +50,7 @@
             width: 100%;
             height: 100%;
             z-index: 0;
-            opacity: 0.3;
+            opacity: 0.2;
             pointer-events: none;
         }
 
@@ -43,7 +60,7 @@
             width: 100%;
             min-height: 100vh;
             min-height: 100svh;
-            padding: clamp(24px, 4vh, 42px) 16px;
+            padding: clamp(28px, 5vh, 56px) 20px;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -51,95 +68,134 @@
         }
 
         #logo {
-            width: min(40vw, 44vh, 380px);
+            width: min(30vw, 35vh, 260px);
             max-width: 100%;
             height: auto;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
-            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 26px;
+            box-shadow:
+                0 24px 70px rgba(0, 0, 0, 0.42),
+                0 0 0 1px rgba(232, 202, 88, 0.035);
             opacity: 1;
             animation: fadeIn 2s ease-in-out, breathe 8s ease-in-out 2s infinite;
             position: relative;
         }
 
         h1 {
-            color: #FFFFFF;
-            margin: 16px 0 0;
-            font-size: clamp(1.65rem, 4vw, 2.3rem);
-            line-height: 1.15;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            color: var(--text);
+            margin: 18px 0 0;
+            font-size: clamp(2.1rem, 4vw, 3rem);
+            font-weight: 700;
+            line-height: 1.08;
+            letter-spacing: -0.045em;
+            text-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
             opacity: 0;
             animation: fadeIn 2s ease-in-out 0.8s forwards;
         }
 
         .showcase {
-            width: min(760px, 100%);
-            margin-top: 20px;
+            width: min(900px, 100%);
+            margin-top: 28px;
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 10px;
+            gap: 14px;
             opacity: 0;
             animation: fadeIn 2s ease-in-out 1.45s forwards;
         }
 
         .showcase-card {
-            min-height: 104px;
-            padding: 14px 16px;
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            border-radius: 12px;
-            background: rgba(255, 255, 255, 0.055);
-            backdrop-filter: blur(5px);
+            min-height: 148px;
+            padding: 22px;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.025)), var(--surface);
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.04),
+                0 18px 50px rgba(0, 0, 0, 0.16);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
             text-align: left;
+            position: relative;
+            overflow: hidden;
         }
 
         .card-kicker {
             display: block;
-            margin-bottom: 5px;
-            color: rgba(255, 215, 0, 0.78);
-            font-size: 0.65rem;
-            font-weight: 600;
-            letter-spacing: 0.09em;
+            margin-bottom: 8px;
+            padding-right: 42px;
+            color: var(--accent);
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.11em;
             text-transform: uppercase;
         }
 
         .showcase-card h2 {
             margin: 0;
-            color: #FFFFFF;
-            font-size: 1rem;
-            line-height: 1.25;
+            color: var(--text);
+            font-size: 1.3rem;
+            line-height: 1.2;
+            letter-spacing: -0.025em;
         }
 
         .showcase-card p {
-            margin: 6px 0 0;
-            color: rgba(255, 255, 255, 0.68);
-            font-size: 0.76rem;
-            line-height: 1.45;
+            margin: 10px 0 0;
+            color: var(--muted);
+            font-size: 0.9rem;
+            line-height: 1.5;
         }
 
         .profile-card {
             color: inherit;
             text-decoration: none;
-            transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+            transition: transform 220ms ease, border-color 220ms ease, background 220ms ease, box-shadow 220ms ease;
         }
 
         .profile-card:hover,
         .profile-card:focus-visible {
-            transform: translateY(-2px);
-            border-color: rgba(255, 215, 0, 0.42);
-            background: rgba(255, 255, 255, 0.09);
+            transform: translateY(-4px);
+            border-color: var(--border-strong);
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.035)), var(--surface-hover);
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.06),
+                0 24px 60px rgba(0, 0, 0, 0.28);
             outline: none;
         }
 
-        .external-arrow {
-            color: rgba(255, 215, 0, 0.8);
-            font-weight: 400;
+        .profile-card:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 4px;
+        }
+
+        .card-link-icon {
+            position: absolute;
+            top: 17px;
+            right: 17px;
+            width: 30px;
+            height: 30px;
+            border: 1px solid rgba(232, 202, 88, 0.22);
+            border-radius: 999px;
+            display: grid;
+            place-items: center;
+            color: var(--accent);
+            background: rgba(232, 202, 88, 0.06);
+            font-size: 0.9rem;
+            transition: transform 220ms ease, background 220ms ease;
+        }
+
+        .profile-card:hover .card-link-icon,
+        .profile-card:focus-visible .card-link-icon {
+            transform: translate(2px, -2px);
+            background: rgba(232, 202, 88, 0.12);
         }
 
         .owner {
-            margin-top: 15px;
-            color: rgba(255, 215, 0, 0.7);
-            font-size: 0.75rem;
-            font-weight: 400;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            margin-top: 20px;
+            color: rgba(232, 202, 88, 0.72);
+            font-size: 0.78rem;
+            font-weight: 500;
+            letter-spacing: 0.03em;
+            text-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
             opacity: 0;
             animation: fadeIn 2s ease-in-out 1.8s forwards;
         }
@@ -157,15 +213,17 @@
         @media (max-width: 700px) {
             .content {
                 justify-content: flex-start;
-                padding: 20px 18px 32px;
+                padding: 24px 16px 30px;
             }
 
             #logo {
-                width: min(54vw, 210px);
+                width: min(52vw, 190px);
+                border-radius: 22px;
             }
 
             h1 {
-                font-size: 2rem;
+                margin-top: 16px;
+                font-size: 2.1rem;
             }
 
             .showcase {
@@ -177,28 +235,28 @@
 
             .showcase-card {
                 min-height: 0;
-                padding: 18px 18px 19px;
-                border-radius: 14px;
+                padding: 20px;
+                border-radius: 18px;
             }
 
             .card-kicker {
-                margin-bottom: 6px;
-                font-size: 0.78rem;
+                margin-bottom: 7px;
+                font-size: 0.72rem;
             }
 
             .showcase-card h2 {
-                font-size: 1.25rem;
+                font-size: 1.35rem;
             }
 
             .showcase-card p {
-                margin-top: 7px;
+                margin-top: 8px;
                 font-size: 1rem;
                 line-height: 1.55;
             }
 
             .owner {
                 margin-top: 18px;
-                font-size: 0.9rem;
+                font-size: 0.85rem;
             }
         }
 
@@ -208,27 +266,38 @@
             }
 
             #logo {
-                width: min(24vh, 140px);
+                width: min(22vh, 112px);
+                border-radius: 16px;
             }
 
             h1 {
                 margin-top: 8px;
-                font-size: 1.55rem;
+                font-size: 1.65rem;
             }
 
             .showcase {
-                margin-top: 10px;
+                margin-top: 12px;
             }
 
             .showcase-card {
-                min-height: 70px;
-                padding: 9px 12px;
+                min-height: 96px;
+                padding: 14px 16px;
+                border-radius: 16px;
+            }
+
+            .card-kicker {
+                margin-bottom: 5px;
+                font-size: 0.62rem;
+            }
+
+            .showcase-card h2 {
+                font-size: 1.05rem;
             }
 
             .showcase-card p {
-                margin-top: 3px;
+                margin-top: 5px;
                 font-size: 0.88rem;
-                line-height: 1.3;
+                line-height: 1.35;
             }
 
             .owner {
@@ -237,6 +306,7 @@
         }
 
         @media (prefers-reduced-motion: reduce) {
+            #logo,
             h1,
             .showcase,
             .owner {
@@ -244,7 +314,8 @@
                 opacity: 1;
             }
 
-            .profile-card { transition: none !important; }
+            .profile-card,
+            .card-link-icon { transition: none !important; }
         }
     </style>
 </head>
@@ -257,7 +328,8 @@
         <section class="showcase" aria-label="Projects and profiles">
             <a class="showcase-card profile-card" href="https://github.com/MartinGroh/Codex-Architecture-Visualizer-Engine" target="_blank" rel="noopener noreferrer">
                 <span class="card-kicker">GitHub repository</span>
-                <h2>CAVE <span class="external-arrow" aria-hidden="true">↗</span></h2>
+                <span class="card-link-icon" aria-hidden="true">↗</span>
+                <h2>CAVE</h2>
                 <p>A live architecture map for codebases and Codex work.</p>
             </a>
 
@@ -269,7 +341,8 @@
 
             <a class="showcase-card profile-card" href="https://no.linkedin.com/in/martin-groh" target="_blank" rel="noopener noreferrer">
                 <span class="card-kicker">LinkedIn</span>
-                <h2>Professional me <span class="external-arrow" aria-hidden="true">↗</span></h2>
+                <span class="card-link-icon" aria-hidden="true">↗</span>
+                <h2>Professional me</h2>
                 <p>My work, experience, and professional connections.</p>
             </a>
         </section>
