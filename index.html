@@ -159,6 +159,10 @@
                 justify-content: flex-start;
             }
 
+            h1 {
+                font-size: 1.85rem;
+            }
+
             .showcase {
                 width: min(360px, 100%);
                 grid-template-columns: 1fr;
@@ -166,11 +170,25 @@
 
             .showcase-card {
                 min-height: 0;
-                padding: 11px 14px;
+                padding: 14px 16px;
+            }
+
+            .card-kicker {
+                font-size: 0.72rem;
+            }
+
+            .showcase-card h2 {
+                font-size: 1.08rem;
             }
 
             .showcase-card p {
-                margin-top: 3px;
+                margin-top: 5px;
+                font-size: 0.88rem;
+                line-height: 1.45;
+            }
+
+            .owner {
+                font-size: 0.82rem;
             }
         }
 
@@ -199,7 +217,7 @@
 
             .showcase-card p {
                 margin-top: 3px;
-                font-size: 0.7rem;
+                font-size: 0.75rem;
                 line-height: 1.3;
             }
 
@@ -257,9 +275,9 @@
             const canvas = document.getElementById('mesh-container');
             const context = canvas.getContext('2d');
             const nodes = [];
-            const compactViewport = window.matchMedia('(max-width: 700px)').matches;
-            const nodeCount = compactViewport ? 75 : 140;
-            const maxDistance = compactViewport ? 120 : 150;
+            const compactViewport = window.matchMedia('(max-width: 700px), (max-height: 520px)').matches;
+            const nodeCount = compactViewport ? 100 : 140;
+            const maxDistance = compactViewport ? 130 : 150;
             const maxConnections = compactViewport ? 3 : 4;
             const morphDuration = 12000;
             const structurePause = 7000;
